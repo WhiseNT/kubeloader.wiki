@@ -84,7 +84,7 @@ function func() {
 
 ### 注入内容 (inject)
 
-对于需要注入的具体内容，使用.inject(...) 来包裹一个函数声明
+对于需要注入的具体内容，使用.inject(...) 来包裹一个函数声明(函数名称可以随意编写,实际注入内容只包含其函数体)
 
 你可以用jsdoc和在函数参数中添加对应的参数（要和注入代码的参数名称相同）来辅助编写
 
@@ -126,7 +126,7 @@ Mixin.type('类型')
 Mixin.type('FunctionDeclaration')
      .at('head')
      .in('myFunction')
-     .inject(function() {
+     .inject(function onMyFunction() {
          console.log('在myFunction函数开头注入的代码');
      })
 ```
@@ -140,7 +140,7 @@ Mixin.type('EventSubscription')
      .in('StartupEvents.init')
      .locate(1)
      .priority(10)
-     .inject(function() {
+     .inject(function onInit() {
          console.log('在第二个StartupEvents.init事件订阅开头注入的代码');
      })
 ```
