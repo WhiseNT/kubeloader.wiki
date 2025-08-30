@@ -44,7 +44,24 @@ KubeLoader提供了一套类似于"Spongepowered Mixin"的"Mixin"工具，用于
 
 指定注入代码在目标位置的相对位置
 对于函数声明，开头和结尾是其函数体的开头和结尾
+示例：
+```javascript
+function testFunc() {
+  //head注入点
+  console.log("原函数代码")
+  //tail注入点
+}
+
+```
 对于事件订阅，开头是其回调函数的开头和结尾
+示例：
+```javascript
+StartupEvents.init(event=>{
+  //head注入点
+  console.log("原事件代码")
+  //tail注入点
+})
+```
 
 | 值 | 描述 |
 |----|------|
