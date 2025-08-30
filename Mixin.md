@@ -28,6 +28,7 @@ KubeLoader提供了一套类似于"Spongepowered Mixin"的"Mixin"工具，用于
  - 位置定位
  - 优先级
  - 注入代码
+
 通过链式调用的形式给Mixin对象的属性赋值。
 
 ### 类型 (type)
