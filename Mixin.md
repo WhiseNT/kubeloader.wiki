@@ -110,20 +110,20 @@ function func() {
 
 你可以用jsdoc和在函数参数中添加对应的参数（要和注入代码的参数名称相同）来辅助编写
 
-并且你也可以在其中调用外部函数。（Mixin脚本文件也会被当做正常脚本加载,所以你能在其中编写常规的JavaScript脚本内容）
 
 如：
 ```javascript
     (其他属性).inject(/**@param {Internal.RegistryEventJS_} event */
         function testMixin(event) {
         console.log('InjectToRegistry')
+        function outerFunc() {
+           console.log("inject outerFunc")
+        }
         outerFunc()
     })
 }) 
 
-function outerFunc() {
-  console.log("inject outerFunc")
-}
+
 ```
 
 ## Mixin 语法
