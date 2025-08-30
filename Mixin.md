@@ -8,8 +8,17 @@ KubeLoader提供了一套类似于"Spongepowered Mixin"的"Mixin"工具，用于
 
 ## Mixin 组成部分
 
+### 脚本位置
+
+Mixin脚本存在于`kubejs/mixins`文件夹，和server_scripts、startup_scripts....同级
+
+在Startup脚本重载的时候会一并重载Mixin.
+
+
 ### Mixin注释
+
 编写一个Mixin脚本最重要的是编写Mixin注释，其结构如下
+
 ```javascript
 //mixin(value = "文件地址")
 ```
