@@ -1,23 +1,23 @@
-# Mixin
+# KLM
 
-KubeLoader提供了一套类似于"Spongepowered Mixin"的"Mixin"工具，用于对JavaScript脚本文件进行代码注入和修改。
+KubeLoader提供了一套类似于"Spongepowered Mixin"的"KubeLoader Mixin"工具，用于对JavaScript脚本文件进行代码注入和修改。
 
 其应用主要在内容包系统，让内容包能像模组一样，拥有对其他内容包的修改能力。
 
 **注：这不是允许js使用spongepowered mixin的模块，不要和被禁止的"MixinJS"混为一谈。**
 
-## Mixin 组成部分
+## KLM 组成部分
 
 ### 脚本位置
 
-Mixin脚本存在于`kubejs/mixins`文件夹，和server_scripts、startup_scripts....同级
+Mixin脚本存在于`kubejs/mixin_scripts`文件夹，和server_scripts、startup_scripts....同级
 
-在Startup脚本重载的时候会一并重载Mixin.
+在Startup脚本重载的时候会一并重载KLM,在进入世界后使用指令重载脚本的同时也会重载所有的KLM脚本。
 
 
-### Mixin注释
+### KLM注释
 
-编写一个Mixin脚本最重要的是编写Mixin注释，其结构如下
+编写一个KLM脚本最重要的是编写Mixin注释，其结构如下
 
 ```javascript
 //mixin(value = "文件地址")
@@ -26,11 +26,11 @@ Mixin脚本存在于`kubejs/mixins`文件夹，和server_scripts、startup_scrip
 
 例如在`[INFO] Loaded script startup_scripts:ts.js in 0.004 s`中,文件地址是"startup_scripts:ts.js"
 
-注:每一个Mixin脚本文件只允许有一个Mixin注释,如果一个Mixin脚本文件中带有多个Mixin注释，选择第一个注释。
+注:每一个KLM脚本文件只允许有一个Mixin注释,如果一个KLM脚本文件中带有多个Mixin注释，选择第一个注释。
 
-### Mixin对象
-使用Mixin关键字创建一个Mixin对象，一个Mixin脚本文件可以创建多个Mixin对象。
-每个Mixin对象都具有如下属性：
+### KLM对象
+使用KLM关键字创建一个KLM对象，一个KLM脚本文件可以创建多个KLM对象。
+每个KLM对象都具有如下属性：
  - 类型
  - 位置
  - 目标
@@ -38,7 +38,7 @@ Mixin脚本存在于`kubejs/mixins`文件夹，和server_scripts、startup_scrip
  - 优先级
  - 注入代码
 
-通过链式调用的形式给Mixin对象的属性赋值。
+通过链式调用的形式给KLM对象的属性赋值。
 
 ### 类型 (type)
 
@@ -99,7 +99,7 @@ StartupEvents.init(event=>{
 
 ### 优先级 (priority)
 
-指定Mixin的优先级，数值越高优先级越高。默认值为0。
+指定KLM对象的优先级，数值越高优先级越高。默认值为0。
 具有较高优先级的Mixin会先被应用，实际上表现如下：
 mixin对象1 优先级0 注入位置head 注入内容console.log("优先级0")
 
@@ -135,12 +135,12 @@ function func() {
 
 ```
 
-## Mixin 语法
+## KLM 语法
 
-Mixin 使用链式调用语法，基本结构如下：
+KLM 使用链式调用语法，基本结构如下：
 
 ```javascript
-Mixin.type('类型')
+KLM.type('类型')
      .at('位置')
      .in('目标')
      .locate(1)     // 可选,默认0
@@ -154,7 +154,7 @@ Mixin.type('类型')
 ### FunctionDeclaration 类型示例
 
 ```javascript
-Mixin.type('FunctionDeclaration')
+KLM.type('FunctionDeclaration')
      .at('head')
      .in('myFunction')
      .inject(function onMyFunction() {
@@ -166,7 +166,7 @@ Mixin.type('FunctionDeclaration')
 ### EventSubscription 类型示例
 
 ```javascript
-Mixin.type('EventSubscription')
+KLM.type('EventSubscription')
      .at('head')
      .in('StartupEvents.init')
      .locate(1)
