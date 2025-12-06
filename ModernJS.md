@@ -1,5 +1,9 @@
 # Latest Test Update - KubeLoader 0.0.8-es (ModernJS)
-current version:v0.0.8-es3
+current version:v0.0.8-es4
+
+es4 start to use Javet and Babel to convert source code.
+
+es4版本开始使用Javet和Babel来转换源代码
 
 ModernJS module uses source code conversion to let you write TypeScript and ES6+ syntax in KubeJS scripts — all running on original Rhino.
 
